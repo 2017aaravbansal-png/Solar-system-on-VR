@@ -1,0 +1,93 @@
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <title>A-Frame Solar System</title>
+    <script src="https://aframe.io/releases/1.8.0/aframe.min.js"></script>
+</head>
+
+<body>
+    <a-scene>
+        <!-- Deep space background -->
+        <a-sky color="#0B1026"></a-sky>
+
+        <!-- Background stars made from tiny spheres -->
+        <a-entity>
+            <a-sphere position="-18 10 -28" radius="0.08" color="#FFFFFF" material="shader: flat"></a-sphere>
+            <a-sphere position="-12 7 -24" radius="0.06" color="#E2E8F0" material="shader: flat"></a-sphere>
+            <a-sphere position="-8 12 -30" radius="0.1" color="#FEF3C7" material="shader: flat"></a-sphere>
+            <a-sphere position="-3 9 -26" radius="0.07" color="#FFFFFF" material="shader: flat"></a-sphere>
+            <a-sphere position="4 11 -29" radius="0.09" color="#DBEAFE" material="shader: flat"></a-sphere>
+            <a-sphere position="10 8 -25" radius="0.07" color="#FFFFFF" material="shader: flat"></a-sphere>
+            <a-sphere position="16 12 -32" radius="0.1" color="#FEF3C7" material="shader: flat"></a-sphere>
+            <a-sphere position="20 4 -28" radius="0.08" color="#FFFFFF" material="shader: flat"></a-sphere>
+            <a-sphere position="-20 -2 -26" radius="0.09" color="#DBEAFE" material="shader: flat"></a-sphere>
+            <a-sphere position="-14 -6 -28" radius="0.07" color="#FFFFFF" material="shader: flat"></a-sphere>
+            <a-sphere position="-6 -8 -25" radius="0.08" color="#FFFFFF" material="shader: flat"></a-sphere>
+            <a-sphere position="3 -7 -30" radius="0.06" color="#E2E8F0" material="shader: flat"></a-sphere>
+            <a-sphere position="12 -5 -26" radius="0.09" color="#FFFFFF" material="shader: flat"></a-sphere>
+            <a-sphere position="18 -8 -30" radius="0.07" color="#FEF3C7" material="shader: flat"></a-sphere>
+        </a-entity>
+
+        <!-- Solar system group tilted slightly toward the viewer -->
+        <a-entity position="0 1.6 -14" rotation="20 0 0">
+            <!-- Soft ambient light so dark sides are still visible -->
+            <a-light type="ambient" color="#FFFFFF" intensity="0.45"></a-light>
+            <!-- Sun light shining outward onto the planets -->
+            <a-light type="point" color="#FFF3C4" intensity="1.8" decay="0" position="0 0 0"></a-light>
+
+            <!-- Sun -->
+            <a-sphere position="0 0 0" radius="1.6" color="#FDB813" material="shader: flat"></a-sphere>
+            <a-sphere position="0 0 0" radius="1.85" color="#FDE047" opacity="0.2" material="shader: flat"></a-sphere>
+
+            <!-- Orbit guide rings -->
+            <a-torus rotation="90 0 0" radius="2.7" radius-tubular="0.015" segments-tubular="64" color="#334155" material="shader: flat"></a-torus>
+            <a-torus rotation="90 0 0" radius="3.7" radius-tubular="0.015" segments-tubular="64" color="#334155" material="shader: flat"></a-torus>
+            <a-torus rotation="90 0 0" radius="5.0" radius-tubular="0.015" segments-tubular="64" color="#334155" material="shader: flat"></a-torus>
+            <a-torus rotation="90 0 0" radius="6.4" radius-tubular="0.015" segments-tubular="64" color="#334155" material="shader: flat"></a-torus>
+            <a-torus rotation="90 0 0" radius="8.2" radius-tubular="0.015" segments-tubular="64" color="#334155" material="shader: flat"></a-torus>
+            <a-torus rotation="90 0 0" radius="10.4" radius-tubular="0.015" segments-tubular="64" color="#334155" material="shader: flat"></a-torus>
+
+            <!-- Mercury -->
+            <a-entity rotation="0 40 0" animation="property: rotation; to: 0 400 0; loop: true; easing: linear; dur: 5000">
+                <a-sphere position="2.7 0 0" radius="0.2" color="#A8A29E" roughness="0.9"></a-sphere>
+            </a-entity>
+
+            <!-- Venus -->
+            <a-entity rotation="0 160 0" animation="property: rotation; to: 0 520 0; loop: true; easing: linear; dur: 8500">
+                <a-sphere position="3.7 0 0" radius="0.32" color="#E7B98A" roughness="0.8"></a-sphere>
+            </a-entity>
+
+            <!-- Earth + orbiting Moon -->
+            <a-entity rotation="0 270 0" animation="property: rotation; to: 0 630 0; loop: true; easing: linear; dur: 12000">
+                <a-entity position="5.0 0 0">
+                    <a-sphere radius="0.36" color="#3B82F6" roughness="0.6"></a-sphere>
+                    <!-- Moon orbit -->
+                    <a-entity animation="property: rotation; to: 0 360 0; loop: true; easing: linear; dur: 2500">
+                        <a-sphere position="0.65 0 0" radius="0.1" color="#CBD5E1" roughness="0.9"></a-sphere>
+                    </a-entity>
+                </a-entity>
+            </a-entity>
+
+            <!-- Mars -->
+            <a-entity rotation="0 95 0" animation="property: rotation; to: 0 455 0; loop: true; easing: linear; dur: 16000">
+                <a-sphere position="6.4 0 0" radius="0.27" color="#E05A47" roughness="0.85"></a-sphere>
+            </a-entity>
+
+            <!-- Jupiter -->
+            <a-entity rotation="0 215 0" animation="property: rotation; to: 0 575 0; loop: true; easing: linear; dur: 26000">
+                <a-sphere position="8.2 0 0" radius="0.7" color="#D9A066" roughness="0.7"></a-sphere>
+            </a-entity>
+
+            <!-- Saturn + Rings -->
+            <a-entity rotation="0 330 0" animation="property: rotation; to: 0 690 0; loop: true; easing: linear; dur: 36000">
+                <a-entity position="10.4 0 0">
+                    <a-sphere radius="0.56" color="#E5C98E" roughness="0.7"></a-sphere>
+                    <a-torus rotation="75 0 0" radius="0.95" radius-tubular="0.08" scale="1 1 0.15" color="#C8A96E" roughness="0.9"></a-torus>
+                </a-entity>
+            </a-entity>
+        </a-entity>
+    </a-scene>
+</body>
+
+</html>
